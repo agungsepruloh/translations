@@ -2,7 +2,7 @@
 {
     'name': "Sale Translations",
 
-    'summary': "Provide translated terms/labels for Sales apps (Odoo 18)",
+    'summary': "Provide translated terms/labels for Sales apps (Odoo 19)",
 
     'description': """
 Offer translated strings for Odoo Sales (Quotations, Orders, Invoices links, etc.) to improve user experience in non-English languages. Includes .po files you can load/enable per language.
@@ -17,7 +17,7 @@ Offer translated strings for Odoo Sales (Quotations, Orders, Invoices links, etc
     # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
     'category': 'Sales/Sales',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
 
     # any module necessary for this one to work correctly
     'depends': ['base', 'sale'],

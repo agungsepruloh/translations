@@ -17,7 +17,7 @@ Sale Translations
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-agungsepruloh%2Ftranslations-lightgray.png?logo=github
-    :target: https://github.com/agungsepruloh/translations/tree/18.0/sale_translations
+    :target: https://github.com/agungsepruloh/translations/tree/19.0/sale_translations
     :alt: agungsepruloh/translations
 
 |badge1| |badge2| |badge3|
@@ -28,7 +28,7 @@ Key Features
 ^^^^^^^^^^^^
 
 - Translated labels and terms for core Sales views and reports ✅
-- Compatible with Odoo 18 language installer and i18n loader ✅
+- Compatible with Odoo 19 language installer and i18n loader ✅
 - Easy to extend with additional .po files ✅
 
 Usage
@@ -55,7 +55,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/agungsepruloh/translations/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/agungsepruloh/translations/issues/new?body=module:%20sale_translations%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/agungsepruloh/translations/issues/new?body=module:%20sale_translations%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -83,6 +83,6 @@ Current maintainer:
 
 |maintainer-agungsepruloh| 
 
-This module is part of the `agungsepruloh/translations <https://github.com/agungsepruloh/translations/tree/18.0/sale_translations>`_ project on GitHub.
+This module is part of the `agungsepruloh/translations <https://github.com/agungsepruloh/translations/tree/19.0/sale_translations>`_ project on GitHub.
 
 You are welcome to contribute.

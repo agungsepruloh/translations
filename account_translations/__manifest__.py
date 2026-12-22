@@ -18,6 +18,8 @@ Offer translated strings for Odoo Accounting (Invoices, Journal Entries, etc.) t
     # for the full list
     'category': 'Accounting/Accounting',
     'version': '17.0.1.0.0',
+    'price': 5.0,
+    'currency': 'USD',
 
     # any module necessary for this one to work correctly
     'depends': ['base', 'account'],

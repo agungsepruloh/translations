@@ -18,6 +18,8 @@ Offer translated strings for Odoo Sales (Quotations, Orders, Invoices links, etc
     # for the full list
     'category': 'Sales/Sales',
     'version': '17.0.1.0.0',
+    'price': 5.0,
+    'currency': 'USD',
 
     # any module necessary for this one to work correctly
     'depends': ['base', 'sale'],

@@ -1,21 +1,16 @@
-Provide translated strings for Odoo Accounting (Invoices, Journal Entries, Payments) to improve usability in non-English languages.
+Use clearer English labels and terms across Odoo Accounting without editing views or source code. The module ships translation overrides that load with the language data, so accounting screens read more naturally for users.
 
 Key Features
 ^^^^^^^^^^^^
 
-- Translated labels and terms for core Accounting views and reports ✅
-- Compatible with Odoo 17 language installer and i18n loader ✅
-- Easy to extend with additional .po files ✅
-
-Usage
-^^^^^
-
-1. Activate the desired languages in Settings > Translations.
-2. Install this module; Odoo loads the included .po files.
-3. Switch your user language to see the translations applied.
+- Apply translated labels and terms to accounting screens
+- Load translation overrides through the standard Odoo loader
+- Cover invoices, journal entries, and payment views
+- Keep business logic unchanged while improving wording
+- Extend translation coverage by adding more PO entries
 
 Notes
 ^^^^^
 
-- Does not change business logic; only provides translations.
-- You can update/extend i18n files under the i18n/ directory.
+- Requires Odoo Accounting
+- Loads only translation data without changing schema or workflow

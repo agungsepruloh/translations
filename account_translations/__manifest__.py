@@ -4,9 +4,6 @@
 
     'summary': "Provide translated terms/labels for Accounting apps (Odoo 18)",
 
-    'description': """
-Offer translated strings for Odoo Accounting (Invoices, Journal Entries, etc.) to improve user experience in non-English languages. Includes .po files you can load/enable per language.
-    """,
 
     'author': "Agung Sepruloh",
     'website': "https://github.com/agungsepruloh",
@@ -16,11 +13,13 @@ Offer translated strings for Odoo Accounting (Invoices, Journal Entries, etc.) t
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
-    'category': 'Accounting/Accounting',
+    'category': 'Accounting',
     'version': '18.0.1.0.0',
+    'price': 5.0,
+    'currency': 'USD',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'account'],
+    'depends': ['account'],
 
     # always loaded
     'data': [

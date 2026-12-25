@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Normal case: posted customer invoice with an explicit line description and payment due date -->
+        <record id="demo_customer_invoice" model="account.move">
+            <field name="move_type">out_invoice</field>
+            <field name="partner_id" ref="base.res_partner_12"/>
+            <field name="invoice_date">2026-12-01</field>
+            <field name="invoice_date_due">2026-12-31</field>
+            <field name="invoice_origin">TRANSLATE-DEMO-INV-001</field>
+            <field name="invoice_line_ids" eval="[
+                (0, 0, {'product_id': ref('product.consu_delivery_02'), 'name': 'Terminology review workshop - December', 'quantity': 3.0, 'price_unit': 120.0}),
+                (0, 0, {'product_id': ref('product.consu_delivery_02'), 'name': 'Glossary cleanup for accounting labels', 'quantity': 1.0, 'price_unit': 85.0})
+            ]"/>
+        </record>
+
+        <!-- Edge case: credit note issued for part of the customer invoice, short due date -->
+        <record id="demo_credit_note" model="account.move">
+            <field name="move_type">out_refund</field>
+            <field name="partner_id" ref="base.res_partner_12"/>
+            <field name="invoice_date">2026-12-10</field>
+            <field name="invoice_date_due">2026-12-24</field>
+            <field name="invoice_origin">TRANSLATE-DEMO-INV-001</field>
+            <field name="invoice_line_ids" eval="[
+                (0, 0, {'product_id': ref('product.consu_delivery_02'), 'name': 'Terminology review workshop - billing correction', 'quantity': 1.0, 'price_unit': 120.0})
+            ]"/>
+        </record>
+
+        <!-- Alternate path: vendor bill to be paid through a registered payment -->
+        <record id="demo_vendor_bill" model="account.move">
+            <field name="move_type">in_invoice</field>
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="invoice_date">2026-12-05</field>
+            <field name="invoice_date_due">2027-01-04</field>
+            <field name="payment_reference">TRANSLATE-DEMO-BILL-001</field>
+            <field name="invoice_line_ids" eval="[
+                (0, 0, {'product_id': ref('product.consu_delivery_02'), 'name': 'Translation memory license - annual renewal', 'quantity': 1.0, 'price_unit': 240.0})
+            ]"/>
+        </record>
+
+        <!-- Alternate path: inbound customer payment carrying a memo -->
+        <record id="demo_customer_payment" model="account.payment">
+            <field name="payment_type">inbound</field>
+            <field name="partner_type">customer</field>
+            <field name="partner_id" ref="base.res_partner_12"/>
+            <field name="journal_id" ref="account.1_bank"/>
+            <field name="amount">350.0</field>
+            <field name="date">2026-12-15</field>
+            <field name="memo">Partial settlement of December invoice</field>
+        </record>
+
+        <function model="account.move" name="action_post">
+            <value eval="[ref('demo_customer_invoice')]"/>
+        </function>
+        <function model="account.move" name="action_post">
+            <value eval="[ref('demo_credit_note')]"/>
+        </function>
+        <function model="account.move" name="action_post">
+            <value eval="[ref('demo_vendor_bill')]"/>
+        </function>
+        <function model="account.payment" name="action_post">
+            <value eval="[ref('demo_customer_payment')]"/>
+        </function>
+    </data>
+</odoo>

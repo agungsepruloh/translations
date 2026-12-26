@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Normal case: quotation with a future validity date ("Valid Until" label) -->
+        <record id="demo_quote_normal" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_3"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="client_order_ref">TRANSLATE-DEMO-001</field>
+            <field name="validity_date">2027-01-31</field>
+            <field name="note">Standard quotation: prices and conditions are valid until the end of January.</field>
+            <field name="order_line" eval="[
+                (0, 0, {'product_id': ref('product.product_product_3'), 'product_uom_qty': 2.0, 'price_unit': 450.0}),
+                (0, 0, {'product_id': ref('product.product_product_12'), 'product_uom_qty': 4.0, 'price_unit': 82.5, 'discount': 10.0})
+            ]"/>
+        </record>
+
+        <!-- Edge case: quotation sent to the customer whose validity date is already in the past -->
+        <record id="demo_quote_expired" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_1"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="client_order_ref">TRANSLATE-DEMO-002</field>
+            <field name="validity_date">2026-11-30</field>
+            <field name="note">Sent quotation whose validity date has already passed.</field>
+            <field name="order_line" eval="[
+                (0, 0, {'product_id': ref('product.product_product_27'), 'product_uom_qty': 3.0, 'price_unit': 50.0, 'discount': 15.0})
+            ]"/>
+        </record>
+
+        <!-- Alternate path: quotation confirmed into a sales order (validity date no longer editable) -->
+        <record id="demo_order_confirmed" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="client_order_ref">TRANSLATE-DEMO-003</field>
+            <field name="validity_date">2027-02-28</field>
+            <field name="note">Quotation accepted by the customer and confirmed as a sales order.</field>
+            <field name="order_line" eval="[
+                (0, 0, {'product_id': ref('product.product_product_12'), 'product_uom_qty': 2.0, 'price_unit': 82.5}),
+                (0, 0, {'product_id': ref('product.product_product_27'), 'product_uom_qty': 1.0, 'price_unit': 50.0, 'discount': 100.0})
+            ]"/>
+        </record>
+        <function model="sale.order" name="action_quotation_sent">
+            <value eval="[ref('demo_quote_expired')]"/>
+        </function>
+        <function model="sale.order" name="action_confirm">
+            <value eval="[ref('demo_order_confirmed')]"/>
+        </function>
+    </data>
+</odoo>

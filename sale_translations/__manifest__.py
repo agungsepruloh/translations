@@ -26,7 +26,7 @@ Offer translated strings for Odoo Sales (Quotations, Orders, Invoices links, etc
         'security/ir.model.access.csv',
     ],
     # only loaded in demonstration mode
-    'demo': [],
+    'demo': ['demo/demo_data.xml'],
 
     'images': ['static/description/banner.gif'],
     'application': True,

@@ -9,14 +9,13 @@ Offer translated strings for Odoo Accounting (Invoices, Journal Entries, etc.) t
     """,
 
     'author': "Agung Sepruloh",
-    'website': "https://github.com/agungsepruloh",
     'maintainers': ['agungsepruloh'],
     'license': 'AGPL-3',
 
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
-    'category': 'Accounting/Accounting',
+    'category': 'Accounting',
     'version': '19.0.1.0.0',
 
     # any module necessary for this one to work correctly
@@ -31,5 +30,6 @@ Offer translated strings for Odoo Accounting (Invoices, Journal Entries, etc.) t
 
     'images': ['static/description/banner.gif'],
     'application': True,
+    'price': 5.0,
+    'currency': 'USD'
 }
-
